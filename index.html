@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحات مجازی | مهرزاد پوراصغر</title>
+    
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- متغیرها و تم --- */
+        :root {
+            /* حالت روشن */
+            --bg-body: #ffffff8c;
+            --bg-card: #ac9b3f;
+            --bg-highlight : #ffffff;
+            --text-primary: #000000c0;
+            --text-secondary: #000000b6;
+            --accent-color: #251e8a; /* سرمه‌ای حرفه‌ای */
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            /* حالت تیره */
+            --bg-body: #111827;
+            --bg-card: #1f2937;
+            --bg-highlight: #1e3a8a33;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-color: #60a5fa;
+            --border-color: #374151;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        /* --- دکمه تغییر تم --- */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-speed);
+        }
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-card);
+            color: var(--accent-color);
+        }
+
+        /* --- پروفایل --- */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-card);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+        .name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .bio { font-size: 0.95rem; color: var(--text-secondary); margin: 0 auto; max-width: 85%; }
+
+        /* --- باکس اعلان --- */
+        .announcement-box {
+            background-color: var(--bg-highlight);
+            border: 1px solid var(--accent-color);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: right;
+            animation: fadeUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+            border-right: 4px solid var(--accent-color);
+        }
+        .announcement-title {
+            font-weight: 700; color: var(--accent-color); margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;
+        }
+
+        /* --- بخش مقالات (جدید) --- */
+        .publications-section {
+            margin-bottom: 2rem;
+            text-align: right;
+            animation: fadeUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+        .section-header {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pub-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            transition: all 0.2s;
+            display: block;
+            text-decoration: none;
+        }
+        .pub-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .pub-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        .pub-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .pub-badge {
+            background-color: var(--bg-highlight);
+            color: var(--accent-color);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        /* --- لیست لینک‌ها --- */
+        .links-list { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+        
+        .link-card {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.25s;
+            box-shadow: var(--shadow);
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow-hover);
+        }
+        /* تاخیر انیمیشن لینک‌ها */
+        .link-card:nth-child(1) { animation-delay: 0.4s; }
+        .link-card:nth-child(2) { animation-delay: 0.5s; }
+        .link-card:nth-child(3) { animation-delay: 0.6s; }
+
+        .link-content { display: flex; align-items: center; gap: 1rem; }
+        .link-icon { width: 24px; text-align: center; color: var(--text-secondary); transition: 0.3s; font-size: 1.2rem;}
+        .link-card:hover .link-icon { color: var(--accent-color); }
+        .link-arrow { opacity: 0.5; transition: 0.3s; font-size: 0.9rem; }
+        .link-card:hover .link-arrow { transform: translateX(-5px); opacity: 1; color: var(--accent-color); }
+
+        footer { margin-top: 3rem; font-size: 0.8rem; color: var(--text-secondary); text-align: center; opacity: 0; animation: fadeIn 1s 1.2s forwards; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <button class="theme-toggle-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+
+        <header class="profile-section">
+            <img src="https://ui-avatars.com/api/?name=Ali+Reza&background=1e3a8a&color=fff&size=256" alt="Profile" class="profile-img">
+            <h1 class="name">مهرزاد پوراصغر</h1>
+            <p class="bio">دانشجوی اقتصاد | اقتصادخوان</p>
+        </header>
+
+        <div class="announcement-box">
+            <div class="announcement-title">
+                <i class="fas fa-bullhorn"></i> <span>رویداد پیش‌رو</span>
+            </div>
+            <p style="font-size: 0.9rem;">
+                "ابزار های مشتقه؛ محصولات و کاربرد ها". <br> <strong>زمان:</strong> دوشنبه ساعت ۱۱.
+            </p>
+        </div>
+
+        <div class="publications-section" id="pubs-container">
+            <div class="section-header">
+                <i class="fas fa-book-open"></i> رویداد های گذشته
+            </div>
+            </div>
+
+        <nav class="links-list">
+            
+            <a href="https://linkedin.com/in/YOUR_ID" class="link-card" target="_blank">
+                <div class="link-content">
+                    <i class="fab fa-linkedin link-icon"></i>
+                    <span class="link-text">لینکدین (LinkedIn)</span>
+                </div>
+                <i class="fas fa-chevron-left link-arrow"></i>
+            </a>
+
+            <a href="http://x.com/Mehrzad128" class="link-card" target="_blank">
+                <div class="link-content">
+                    <i class="fab fa-twitter link-icon"></i>
+                    <span class="link-text">توییتر / X</span>
+                </div>
+                <i class="fas fa-chevron-left link-arrow"></i>
+            </a>
+
+            <a href="mailto:mehrzadpourasghar24@gmail.com""mehrzadpourasghar24@gmail.com" class="link-card" target="_blank">
+                <div class="link-content">
+                    <i class="fas fa-envelope link-icon"></i>
+                    <span class="link-text">ایمیل کاری</span>
+                </div>
+                <i class="fas fa-chevron-left link-arrow"></i>
+            </a>
+
+        </nav>
+
+        <footer>© ۲۰۲۴ طراحی شده با Edy</footer>
+    </div>
+
+    <script>
+        // --- 1. داده‌های مقالات (اینجا را ویرایش کنید) ---
+        const publications = [
+            {
+                title: "نظام اقتصاد سنتی ایران از ابتدا تا ظهور و سقوط قاجاریه",
+                journal: "اقتصاد ایران",
+                year: "۱۴۰۴",
+                link: "#" // لینک مقاله
+            },
+            {
+                title: "An Economist, who is Artificial Intelligence",
+                journal: "INternational Jornal of AI Studies",
+                year: "2025",
+                link: "#"
+            }
+        ];
+
+        // --- تولید لیست مقالات ---
+        const pubsContainer = document.getElementById('pubs-container');
+        publications.forEach(pub => {
+            const pubHTML = `
+                <a href="${pub.link}" class="pub-card" target="_blank">
+                    <span class="pub-title">${pub.title}</span>
+                    <div class="pub-meta">
+                        <span class="pub-badge">${pub.year}</span>
+                        <span>${pub.journal}</span>
+                    </div>
+                </a>
+            `;
+            pubsContainer.innerHTML += pubHTML;
+        });
+
+        // --- 2. تنظیمات حالت شب/روز ---
+        const toggleBtn = document.getElementById('themeToggle');
+        const icon = toggleBtn.querySelector('i');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(savedTheme);
+
+        function applyTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', newTheme);
+            applyTheme(newTheme);
+        });
+    </script>
+</body>
+</html>
